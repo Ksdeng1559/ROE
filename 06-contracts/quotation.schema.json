@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "deal_id": {
+      "type": "integer"
+    },
+    "notion_page_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "quote_number": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "setup_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "monthly_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "currency": {
+      "const": "CAD"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptance_evidence": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "deal_id",
+    "notion_page_id",
+    "quote_number",
+    "version",
+    "setup_cents",
+    "monthly_cents",
+    "currency",
+    "status"
+  ],
+  "additionalProperties": false
+}

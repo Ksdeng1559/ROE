@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "quote_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "notion_page_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "invoice_number": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stripe_invoice_id": {
+      "type": "string"
+    },
+    "stripe_account_id": {
+      "type": "string"
+    },
+    "currency": {
+      "const": "CAD"
+    },
+    "subtotal_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tax_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invoice_type": {
+      "enum": [
+        "deposit",
+        "milestone",
+        "final",
+        "recurring",
+        "full_payment"
+      ]
+    }
+  },
+  "required": [
+    "quote_id",
+    "notion_page_id",
+    "invoice_number",
+    "currency",
+    "subtotal_cents",
+    "tax_cents",
+    "status",
+    "invoice_type"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "mode": "assisted",
+  "transitions": [
+    {
+      "stage": "01-discovery",
+      "next": "02-audit",
+      "requires": "Deduplicated prospect with evidence and next action"
+    },
+    {
+      "stage": "02-audit",
+      "next": "03-prospect-intelligence",
+      "requires": "Evidence-backed audit and dated scores"
+    },
+    {
+      "stage": "03-prospect-intelligence",
+      "next": "04-qualification",
+      "requires": "Battlecard with current pain, desired outcome, relevant offer and next action"
+    },
+    {
+      "stage": "04-qualification",
+      "next": "05-client-discovery",
+      "requires": "BANT scores, priority, next action"
+    },
+    {
+      "stage": "05-client-discovery",
+      "next": "06-quotation",
+      "requires": "Discovery brief with baseline, KPI, JTBD, scope, capacity and requested timeline"
+    },
+    {
+      "stage": "06-quotation",
+      "next": "07-invoicing",
+      "requires": "Versioned quote with line items, milestones, acceptance tests and terms"
+    },
+    {
+      "stage": "07-invoicing",
+      "next": "08-payment",
+      "requires": "Draft invoice plus approved issuance evidence and provider ID"
+    },
+    {
+      "stage": "08-payment",
+      "next": "09-production",
+      "requires": "Unique receipt with tax, fees, refunds and settlement evidence"
+    },
+    {
+      "stage": "09-production",
+      "next": "10-delivery",
+      "requires": "Work plan, assigned JTBD, QA evidence"
+    },
+    {
+      "stage": "10-delivery",
+      "next": "11-recurring-revenue",
+      "requires": "Delivery evidence, client signoff, final billing trigger"
+    },
+    {
+      "stage": "11-recurring-revenue",
+      "next": null,
+      "requires": "Maintenance plan, verified billing and KPI report"
+    }
+  ],
+  "exceptions": [
+    "hold",
+    "declined",
+    "superseded",
+    "disputed",
+    "refund",
+    "cancelled"
+  ],
+  "guard": "Evidence and human authorization where required; no automatic advancement"
+}
