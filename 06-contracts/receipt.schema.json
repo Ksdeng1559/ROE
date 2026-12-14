@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "provider": {
+      "enum": [
+        "stripe",
+        "bank_transfer",
+        "etransfer",
+        "other"
+      ]
+    },
+    "provider_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gross_cents": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tax_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fee_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "refund_cents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bank_cleared_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "invoice_id",
+    "provider",
+    "provider_reference",
+    "gross_cents",
+    "tax_cents",
+    "fee_cents",
+    "refund_cents",
+    "received_at"
+  ],
+  "additionalProperties": false
+}
